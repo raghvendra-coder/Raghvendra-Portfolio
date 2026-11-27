@@ -24,6 +24,7 @@ const SKILL_CATEGORIES = [
       { name: "Java" },
       { name: "Python" },
       { name: "JavaScript" },
+       { name: "TypeScript" },
       { name: "C" },
     ],
   },
@@ -39,6 +40,7 @@ const SKILL_CATEGORIES = [
       { name: "React.js" },
       { name: "Tailwind CSS" },
       { name: "Vite" },
+      { name: "GSPA" },
       { name: "Framer Motion" },
     ],
   },
@@ -68,8 +70,7 @@ const SKILL_CATEGORIES = [
     skills: [
       { name: "Python" },
       { name: "Gemini API" },
-      { name: "Groq API" },
-      { name: "OpenAI APIs" },
+      { name: "LLMs" },
       { name: "LangChain" },
       { name: "Agentic AI" },
       { name: "Prompt Engineering" },
@@ -86,33 +87,59 @@ const SKILL_CATEGORIES = [
       { name: "MongoDB Atlas" },
       { name: "MongoDB Compass" },
       { name: "SQL" },
+      { name: "PostgreSQL" },
+      { name: "Database Design" },
     ],
   },
   {
-    icon: "fa-solid fa-toolbox",
-    cornerIcon: "fa-brands fa-github",
+    icon: "fa-solid fa-link",
+    cornerIcon: "fa-solid fa-shield-halved",
     variant: "",
-    title: "Developer Tools",
+    title: "Blockchain & Cryptography",
     skills: [
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "VS Code" },
-      { name: "Postman" },
-      { name: "npm" },
-      { name: "Swagger" },
+      { name: "Blockchain Fundamentals" },
+      { name: "Bitcoin Fundamentals" },
+      { name: "Cryptographic Hash Functions" },
+      { name: "SHA-256" },
+      { name: "Public-Key Cryptography" },
+      { name: "Digital Signatures" },
+      { name: "Merkle Trees" },
+      { name: "Distributed Ledger" },
+      { name: "Consensus Fundamentals" },
     ],
   },
   {
-    icon: "fa-solid fa-cloud",
-    cornerIcon: "fa-solid fa-cloud",
-    variant: "white",
-    title: "Other Technologies",
+    icon: "fa-solid fa-network-wired",
+    cornerIcon: "fa-solid fa-shield-halved",
+    variant: "",
+    title: "Networking & Network Security",
     skills: [
-      { name: "IoT" },
-      { name: "Blockchain" },
-      { name: "AWS (basic)" },
-      { name: "RESTful Architecture" },
+      { name: "TCP/IP" },
+      { name: "OSI Model" },
+      { name: "DNS" },
+      { name: "DHCP" },
+      { name: "HTTP/HTTPS" },
+      { name: "IP Addressing" },
+      { name: "Subnetting" },
       { name: "Cisco Networking" },
+    ],
+  },
+  {
+    icon: "fa-solid fa-microchip",
+    cornerIcon: "fa-solid fa-gears",
+    variant: "pink",
+    title: "IoT & Automation",
+    skills: [
+      { name: "ESP32" },
+      { name: "Embedded Systems Fundamentals" },
+      { name: "Smart Home Automation" },
+      { name: "Smart Agriculture" },
+      { name: "Soil Moisture Monitoring" },
+      { name: "Automated Irrigation" },
+      { name: "Health Monitoring Systems" },
+      { name: "ECG Monitoring" },
+      { name: "Hardware–Software Integration" },
+      { name: "IoT-based Automation" },
     ],
   },
   {
@@ -129,9 +156,37 @@ const SKILL_CATEGORIES = [
       { name: "Problem Solving" },
     ],
   },
+  {
+    icon: "fa-solid fa-toolbox",
+    cornerIcon: "fa-brands fa-github",
+    variant: "",
+    title: "Developer Tools",
+    skills: [
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "VS Code" },
+      { name: "Postman" },
+      { name: "npm" },
+      { name: "Swagger" },
+      { name: "Vercel" },
+      { name: "Render" },
+      { name: "GitHub Copilot"}
+    ],
+  },
+  {
+    icon: "fa-solid fa-cloud",
+    cornerIcon: "fa-solid fa-cloud",
+    variant: "white",
+    title: "Other Technologies",
+    skills: [
+      { name: "AWS (basic)" },
+      { name: "Linux Basics"}
+    ],
+  },
 ];
 
 const CERTIFICATIONS = [
+  { title: "Develop AI-Powered Prototypes in Google AI Studio", issuer: "Google Cloud", date: "20 Oct 2026", icon: "fa-solid fa-cloud", variant: "blue" },
   { title: "Oracle Certified Foundations Associate — Agentic AI", issuer: "Oracle University", date: "Sep 2026", icon: "fa-solid fa-award", variant: "red" },
   { title: "Introduction to Modern AI", issuer: "Cisco Networking Academy", date: "Sep 2026", icon: "fa-solid fa-network-wired", variant: "blue" },
   { title: "Find Insights with AI", issuer: "Cisco Networking Academy", date: "Sep 2026", icon: "fa-solid fa-chart-line", variant: "green" },
@@ -197,8 +252,8 @@ export default function Home() {
   // Preloader
   useEffect(() => {
     if (reduceMotion) {
-      setPreloading(false);
-      return;
+      const timeout = window.setTimeout(() => setPreloading(false), 0);
+      return () => window.clearTimeout(timeout);
     }
     let n = 0;
     const int = setInterval(() => {
@@ -659,7 +714,7 @@ export default function Home() {
           <div className="hero-text">
             <div className="status-pill">
               <span className="status-dot" />
-              Available for internships &amp; full-time
+              Available for job opportunities &amp; full-time roles
             </div>
             <p className="script-line">Hi, I am</p>
             <h3 className="hero-name">Raghvendra Yadav</h3>
@@ -679,7 +734,7 @@ export default function Home() {
               <a href="/Resume.pdf" className="btn btn-outline" data-hover data-cursor="CV" download>Download CV</a>
             </div>
             <div className="stats-bar">
-              <div className="stat-h"><b data-count="3">0</b><span>Internships</span></div>
+              <div className="stat-h"><b data-count="4">0</b><span>Internships</span></div>
               <div className="stat-h"><b data-count="200" data-suffix="+">0</b><span>LeetCode Solved</span></div>
               <div className="stat-h"><b data-count="4">0</b><span>Projects Built</span></div>
             </div>
@@ -856,11 +911,19 @@ export default function Home() {
 
           <div className="tl" ref={timelineRef}>
             <div className="tl-item reveal">
+              <div className="tl-date">Jun 2026 — Aug 2026</div>
+              <div>
+                <h3 className="tl-role">Artificial Intelligence Intern</h3>
+                <p className="tl-co">Cisco Networking Academy — AICTE Virtual Internship Program</p>
+                <p className="tl-desc">Completed a virtual internship program through Cisco Networking Academy, gaining exposure to Artificial Intelligence and Data Analytics. Completed learning modules in Introduction to Modern AI, Find Insights with AI, and Data Analytics Essentials, exploring AI fundamentals, AI-assisted insights, and data analytics concepts.</p>
+              </div>
+            </div>
+            <div className="tl-item reveal">
               <div className="tl-date">Apr 2026 — May 2026</div>
               <div>
                 <h3 className="tl-role">Backend Development Intern</h3>
                 <p className="tl-co">SyntecxHub</p>
-                <p className="tl-desc">Built RESTful APIs and CRUD operations using Node.js, Express.js &amp; MongoDB as part of a MERN stack internship. Integrated frontend and backend with React.js and tested APIs with Postman &amp; Git/GitHub. ISO 9001:2015 certified.</p>
+                <p className="tl-desc">Developed RESTful APIs and implemented CRUD operations using Node.js, Express.js, and MongoDB as part of a MERN stack internship. Worked on backend functionality, API integration, request handling, and API testing using Postman. Managed source code and project updates using Git and GitHub.</p>
               </div>
             </div>
             <div className="tl-item reveal">
@@ -868,7 +931,7 @@ export default function Home() {
               <div>
                 <h3 className="tl-role">Frontend Web Development Intern</h3>
                 <p className="tl-co">ApexPlanet Software Pvt. Ltd.</p>
-                <p className="tl-desc">Built modular, responsive UI components (HTML, CSS, JavaScript) across sprint-based tasks, following an Agile workflow with iterative code reviews.</p>
+                <p className="tl-desc">Developed responsive web interface components using HTML, CSS, and JavaScript across sprint-based tasks. Implemented interactive UI functionality, improved layouts for different screen sizes, and followed an Agile workflow with iterative development and code reviews.</p>
               </div>
             </div>
             <div className="tl-item reveal">
@@ -876,7 +939,7 @@ export default function Home() {
               <div>
                 <h3 className="tl-role">Frontend Web Development Intern</h3>
                 <p className="tl-co">AICTE — Edunet Foundation</p>
-                <p className="tl-desc">Built responsive web pages and reusable UI components as part of an AICTE-mentored virtual internship; applied DOM manipulation and CSS Flexbox for production-grade layouts.</p>
+                <p className="tl-desc">Developed responsive web pages and reusable UI components using HTML, CSS, and JavaScript as part of an AICTE-mentored virtual internship. Applied DOM manipulation, CSS Flexbox, and responsive design principles to build structured and user-friendly interfaces.</p>
               </div>
             </div>
           </div>
